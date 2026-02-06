@@ -11,7 +11,7 @@ class ProjectTaskController extends Controller
     public function index(Request $request, Project $project): \Inertia\Response
     {
         return Inertia::render('Tasks', [
-            'tasks' => [],
+            'tasks' => $project->tasks()->select(['id', 'name', 'order'])->get()->toArray(),
         ]);
     }
 }
